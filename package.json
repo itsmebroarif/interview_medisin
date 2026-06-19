@@ -7,6 +7,7 @@
     "setup": "node setup.js",
     "start:backend": "start cmd /k \"cd backend && php artisan serve\"",
     "start:frontend": "start cmd /k \"cd frontend && npm run dev\"",
-    "serve": "npm run start:backend && npm run start:frontend"
+    "serve": "npm run start:backend && npm run start:frontend",
+    "serve:pwa": "npm run start:backend && start cmd /k \"cd frontend && npm run dev:pwa\""
   }
 }

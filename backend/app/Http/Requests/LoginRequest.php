@@ -14,8 +14,10 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string'],
+            'user_name' => ['required', 'string'],
             'password' => ['required', 'string'],
+            'captcha_code' => ['nullable', 'string'],
+            'tokenCaptcha' => ['nullable', 'string'],
         ];
     }
 }

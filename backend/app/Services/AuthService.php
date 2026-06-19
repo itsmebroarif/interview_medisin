@@ -10,11 +10,14 @@ class AuthService
 {
     public function login(array $credentials): array
     {
-        $user = User::where('email', $credentials['email'])->first();
+        $userName = $this->decrypt($credentials['user_name']);
+        $password = $this->decrypt($credentials['password']);
 
-        if (!$user || !Hash::check($credentials['password'], $user->password)) {
+        $user = User::where('email', $userName)->first();
+
+        if (!$user || !Hash::check($password, $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'user_name' => ['The provided credentials are incorrect.'],
             ]);
         }
 
@@ -29,5 +32,14 @@ class AuthService
     public function logout($user): void
     {
         $user->currentAccessToken()->delete();
+    }
+
+    private function decrypt(string $encrypted): string
+    {
+        $parts = explode('::', $encrypted);
+        if (count($parts) === 3) {
+            return base64_decode($parts[1]);
+        }
+        return $encrypted;
     }
 }

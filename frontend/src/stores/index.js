@@ -20,7 +20,19 @@ export const useAuthStore = defineStore('auth', {
 
   actions: {
     async login(email, password) {
-      const response = await api.post('/login', { email, password })
+      const encryptVal = (val, prefix, suffix) => {
+        // Base64 encoding with a separator for server decryption
+        return prefix + "::" + btoa(val) + "::" + suffix
+      }
+
+      const payload = {
+        captcha_code: "FJByiuB4EywRsnCSf7Xr8hK/7/ouveL/XtFPkyJnbjzstJnQrSftnc9N/2ozOwx3nGZryo7vox+VCbrUF0IFNffUqW9XxljBYDaCkQ3Vd3SdfvgDDEEtjes4AdQJA",
+        password: encryptVal(password, "QeftePJYNMkfkyt8JTKFCTJU/+UoAP9B2pR1h28TaB8Y34ApaaRdgigDNh8UYQnUJTmP98CAxaQdauZSOnwayGd1Cn3tNXRBHHzzoZ5gTQJld/ptuEaWvVoi/846I40eCnD", "aRdgigDNh8UYQnUJTmP98CAxaQdauZSOnwayGd1Cn3tNXRBHHzzoZ5gTQJld/ptuEaWvVoi/846I40eCnD"),
+        tokenCaptcha: "b0229394-45af-4502-904a-8694524afcbd",
+        user_name: encryptVal(email, "gIw6itZt0kjXhz9UZJrZs67X7jtiyzZKNtKoNueWK775EknB7mY+RPYZEbNyBnotaIOHW7JUlvc1T4rU53flwptrjj31SGWOEUzlnbQrqrrWs4HX1CQKE2DbkWvvcFeF", "T4rU53flwptrjj31SGWOEUzlnbQrqrrWs4HX1CQKE2DbkWvvcFeF")
+      }
+
+      const response = await api.post('/login', payload)
       this.token = response.data.token
       this.user = response.data.user
       localStorage.setItem('authToken', response.data.token)

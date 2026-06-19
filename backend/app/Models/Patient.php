@@ -37,4 +37,9 @@ class Patient extends Model
     {
         return $value ? Crypt::decryptString($value) : null;
     }
+
+    public function visits()
+    {
+        return $this->hasMany(Visit::class);
+    }
 }

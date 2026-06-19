@@ -1,70 +1,33 @@
 <template>
-  <q-layout>
-    <q-page-container>
-      <q-page class="flex flex-center bg-grey-2">
-        <q-card class="q-pa-lg" style="width: 400px; max-width: 90vw">
-      <q-card-section class="text-center">
-        <div class="text-h5 text-primary q-mb-xs">Clinic Management</div>
-        <div class="text-subtitle2 text-grey-7">Sign in to your account</div>
-      </q-card-section>
-
-      <q-card-section>
-        <q-form @submit="handleLogin" class="q-gutter-md">
-          <q-input
-            v-model="form.email"
-            label="Username / Email"
-            type="text"
-            :rules="[
-              val => !!val || 'Username or Email is required'
-            ]"
-            outlined
-            autocomplete="username"
-          >
-            <template v-slot:prepend>
-              <q-icon name="email" />
-            </template>
-          </q-input>
-
-          <q-input
-            v-model="form.password"
-            label="Password"
-            :type="showPassword ? 'text' : 'password'"
-            :rules="[val => !!val || 'Password is required']"
-            outlined
-            autocomplete="current-password"
-          >
-            <template v-slot:prepend>
-              <q-icon name="lock" />
-            </template>
-            <template v-slot:append>
-              <q-icon
-                :name="showPassword ? 'visibility_off' : 'visibility'"
-                class="cursor-pointer"
-                @click="showPassword = !showPassword"
-              />
-            </template>
-          </q-input>
-
-          <q-btn
-            label="Sign In"
-            type="submit"
-            color="primary"
-            class="full-width"
-            :loading="loading"
-            size="lg"
-          />
-        </q-form>
-      </q-card-section>
-
-      <q-card-section v-if="errorMessage" class="q-pt-none">
-        <q-banner class="bg-negative text-white">
-          {{ errorMessage }}
-        </q-banner>
-      </q-card-section>
-        </q-card>
-      </q-page>
-    </q-page-container>
-  </q-layout>
+  <div class="login-container flex flex-center">
+    <div class="login-card">
+      <div class="logo-wrapper">
+        <img src="../assets/logo.png" alt="Medisin Logo" class="logo-img" />
+      </div>
+      <form @submit.prevent="handleLogin" class="login-form">
+        <input
+          v-model="form.email"
+          type="text"
+          placeholder="Username"
+          class="pill-input-grey"
+          required
+        />
+        <input
+          v-model="form.password"
+          type="password"
+          placeholder="Password"
+          class="pill-input-grey"
+          required
+        />
+        <button type="submit" class="pill-login-btn" :disabled="loading">
+          {{ loading ? 'LOGGING IN...' : 'LOGIN' }}
+        </button>
+      </form>
+      <div v-if="errorMessage" class="error-message q-mt-md text-negative">
+        {{ errorMessage }}
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -81,7 +44,6 @@ const form = reactive({
 })
 
 const loading = ref(false)
-const showPassword = ref(false)
 const errorMessage = ref('')
 
 async function handleLogin() {
@@ -93,10 +55,68 @@ async function handleLogin() {
   } catch (error) {
     errorMessage.value =
       error.response?.data?.message ||
-      error.response?.data?.errors?.email?.[0] ||
-      'Login failed. Please try again.'
+      'Login gagal. Silakan periksa kembali username dan password Anda.'
   } finally {
     loading.value = false
   }
 }
 </script>
+
+<style scoped>
+.login-container {
+  background-color: #0060d0; /* Matches exact blue background */
+  min-height: 100vh;
+  width: 100%;
+}
+.login-card {
+  background-color: #ffffff;
+  border-radius: 24px; /* Highly rounded corners */
+  padding: 40px 30px;
+  width: 360px;
+  max-width: 90vw;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+.logo-wrapper {
+  margin-bottom: 25px;
+}
+.logo-img {
+  max-width: 160px;
+  height: auto;
+}
+.pill-input-grey {
+  background-color: #dcdcdc; /* Grey inputs */
+  color: #333333;
+  border: none;
+  border-radius: 9999px; /* Pill */
+  padding: 12px 24px;
+  width: 100%;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+.pill-input-grey::placeholder {
+  color: #7f7f7f;
+}
+.pill-login-btn {
+  background-color: #0b66c3; /* Exact blue color */
+  color: white;
+  border: none;
+  border-radius: 9999px; /* Pill button */
+  padding: 12px 0;
+  width: 100%;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  outline: none;
+}
+.pill-login-btn:disabled {
+  background-color: #a0c2e7;
+  cursor: not-allowed;
+}
+.error-message {
+  font-size: 13px;
+}
+</style>

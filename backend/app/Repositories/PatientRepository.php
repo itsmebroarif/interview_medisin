@@ -7,7 +7,7 @@ use App\Models\Patient;
 class PatientRepository
 {
     public function getAll(){
-        return Patient::latest()->get();
+        return Patient::withCount('visits')->latest()->get();
     }
 
     public function findById($id){
